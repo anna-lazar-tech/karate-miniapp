@@ -1,0 +1,169 @@
+/* ========================================
+   QUIZ HEADER
+   ======================================== */
+
+.quiz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.quiz-head > div {
+  padding: 8px 14px;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+
+#qIndex,
+#score {
+  color: var(--text);
+  font-weight: 800;
+}
+
+/* ========================================
+   QUESTION
+   ======================================== */
+
+.question {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 20px;
+  margin-bottom: 24px;
+  background: linear-gradient(135deg, #202124, #3b2020);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.q-label {
+  margin-bottom: 12px;
+  color: #e6b3ae;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.prompt {
+  font-size: clamp(24px, 7vw, 36px);
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   ANSWERS
+   ======================================== */
+
+.answers {
+  display: grid;
+  gap: 12px;
+}
+
+.answers button {
+  width: 100%;
+  min-height: 58px;
+  padding: 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.answers button:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+/* Correct answer */
+
+.answers button.correct {
+  background: rgba(37, 135, 90, .14);
+  border-color: var(--success);
+  color: var(--success);
+  opacity: 1;
+}
+
+/* Incorrect answer */
+
+.answers button.wrong {
+  background: rgba(220, 69, 69, .14);
+  border-color: var(--danger);
+  color: var(--danger);
+  opacity: 1;
+}
+
+/* ========================================
+   QUIZ ACTIONS
+   ======================================== */
+
+.quiz-actions {
+  display: flex;
+  margin-top: 24px;
+}
+
+#quitBtn {
+  width: 100%;
+}
+
+/* ========================================
+   RESULT SCREEN
+   ======================================== */
+
+#resultCard h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#resultCard > p {
+  padding: 24px 16px;
+  margin-bottom: 24px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+#finalCorrect {
+  color: var(--success);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+#finalTotal {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.mistakes {
+  padding: 16px;
+  margin-bottom: 20px;
+  background: rgba(220, 69, 69, .08);
+  border: 1px solid rgba(220, 69, 69, .2);
+  border-radius: var(--radius-md);
+}
+
+.mistakes h3 {
+  margin-bottom: 10px;
+  color: var(--danger);
+}
+
+.mistakes ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.mistakes li {
+  margin-bottom: 8px;
+}
+
+#resultCard .row-gap {
+  margin-bottom: 0;
+}

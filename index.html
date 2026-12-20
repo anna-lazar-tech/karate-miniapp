@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karate Trainer</title>
+
+  <link rel="stylesheet" href="./style.css?v=2" />
+
+  <!-- Telegram WebApp SDK (безопасно подключать всегда) -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="top">
+    <div class="title">
+  <h1>Karate Trainer</h1>
+  <p class="subtitle">Kyokushin • 極真</p>
+</div>
+
+    <div class="top-actions">
+      <div class="tg-badge" id="tgBadge" hidden>
+        <span id="tgUser"></span>
+      </div>
+
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section class="card" id="menuCard">
+    <div class="hero">
+  <span class="hero-kanji" aria-hidden="true">空手</span>
+
+  <span class="hero-label">Kyokushin Karate</span>
+
+  <h2>Путь начинается с тебя.</h2>
+
+  <p class="hero-description">
+    Изучай. Повторяй. Совершенствуйся.
+  </p>
+</div>
+
+<div class="training-heading">
+  <h2>Тренировка</h2>
+  <p>Проверь свои знания терминологии</p>
+</div>
+
+    <div class="row">
+      <label class="label">Режим</label>
+      <div class="segmented">
+        <button id="modeJpRu" class="seg active" type="button">JP → RU</button>
+        <button id="modeRuJp" class="seg" type="button">RU → JP</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label class="label" for="topicSelect">Тема</label>
+      <select id="topicSelect"></select>
+    </div>
+
+    <div class="row">
+      <label class="label" for="countSelect">Вопросов</label>
+      <select id="countSelect">
+        <option value="5">5</option>
+        <option value="10" selected>10</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+      </select>
+    </div>
+
+    <button id="startBtn" class="btn primary" type="button">🎯 Начать тренировку</button>
+
+<div class="menu-actions">
+
+  <button id="dictionaryBtn"
+          class="menu-tile"
+          type="button">
+
+    <span class="tile-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+        <path d="M12 7v14"/>
+        <path d="M3 18V5a1 1 0 0 1 1-1h3
+                 a5 5 0 0 1 5 5
+                 a5 5 0 0 1 5-5h3
+                 a1 1 0 0 1 1 1v13
+                 a1 1 0 0 1-1 1h-4
+                 a4 4 0 0 0-4 2
+                 a4 4 0 0 0-4-2H4
+                 a1 1 0 0 1-1-1z"/>
+      </svg>
+    </span>
+
+    <span>
+      <span class="tile-title">Словарь</span>
+      <span class="tile-description">
+        Термины и избранное
+      </span>
+    </span>
+
+  </button>
+
+  <button id="dojokunBtn"
+          class="menu-tile"
+          type="button">
+
+    <span class="tile-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.8"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+        <rect x="5" y="3" width="14" height="18" rx="2"/>
+        <path d="M9 7h6"/>
+        <path d="M9 11h6"/>
+        <path d="M9 15h4"/>
+      </svg>
+    </span>
+
+    <span>
+      <span class="tile-title">Додзё-кун</span>
+      <span class="tile-description">
+        Философия и принципы
+      </span>
+    </span>
+
+  </button>
+
+</div>
+
+    <p class="hint">Работает в браузере и внутри Telegram.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="card" id="quizCard" hidden>
+    <div class="quiz-head">
+      <div>
+        <span id="qIndex">1</span>/<span id="qTotal">10</span>
+      </div>
+      <div>
+        Очки: <span id="score">0</span>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="q-label">Вопрос:</div>
+      <div id="prompt" class="prompt">...</div>
+    </div>
+
+    <div id="answers" class="answers"></div>
+
+    <div class="quiz-actions">
+      <button id="quitBtn" class="btn ghost" type="button">Выйти</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="card" id="resultCard" hidden>
+    <h2>Результат</h2>
+
+    <p>
+      Правильных:
+      <b><span id="finalCorrect">0</span></b>
+      из
+      <b><span id="finalTotal">10</span></b>
+    </p>
+
+    <div id="mistakesBox" class="mistakes" hidden>
+      <h3>Ошибки</h3>
+      <ul id="mistakesList"></ul>
+    </div>
+
+    <div class="row row-gap">
+      <button id="retryBtn" class="btn primary" type="button">Повторить</button>
+      <button id="backBtn" class="btn ghost" type="button">В меню</button>
+    </div>
+  </section>
+
+  <!-- DICTIONARY -->
+  <section class="card" id="dictionaryCard" hidden>
+    <div class="dict-head">
+      <h2>Словарь</h2>
+      <button id="closeDictionaryBtn" class="icon-btn" type="button">✕</button>
+    </div>
+
+    <div class="segmented" style="margin: 10px 0;">
+      <button id="dictFilterAll" class="seg active" type="button">Все</button>
+      <button id="dictFilterFav" class="seg" type="button">⭐ Избранное</button>
+    </div>
+
+    <div class="row">
+      <label class="label" for="dictTopicSelect">Тема</label>
+      <select id="dictTopicSelect"></select>
+    </div>
+
+    <input id="searchInput" type="text" placeholder="Поиск: rei, mae-geri, блок..." />
+
+    <div id="dictionaryList" class="dictionary"></div>
+
+    <button id="closeDictionaryBtn2" class="btn ghost" type="button">Назад</button>
+  </section>
+
+  <!-- DOJOKUN -->
+<section class="card" id="dojokunCard" hidden>
+  <div class="dict-head">
+    <h2 id="dojokunTitle">Додзё-кун</h2>
+    <button id="closeDojokunBtn" class="icon-btn" type="button">✕</button>
+  </div>
+
+  <ol id="dojokunList" class="dojokun-list"></ol>
+
+  <div id="dojokunFooter" class="dojokun-footer"></div>
+
+  <button id="closeDojokunBtn2" class="btn ghost" type="button">Назад</button>
+</section>
+
+
+  <footer class="footer">
+    <small>v0.1 • MVP</small>
+  </footer>
+
+</div>
+
+<script type="module" src="./app.js"></script>
+
+</body>
+</html>

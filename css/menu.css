@@ -1,0 +1,240 @@
+/* ========================================
+   HEADER
+   ======================================== */
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.title h1 {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tg-badge {
+  padding: 6px 10px;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ========================================
+   HERO BANNER
+   ======================================== */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 210px;
+  padding: 28px 24px;
+  margin-bottom: 24px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  background: linear-gradient(
+    135deg,
+    var(--hero-bg),
+    #3b2020
+  );
+
+  color: var(--hero-text);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -40px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: #b52d29;
+  opacity: .8;
+  z-index: -1;
+}
+
+.hero-kanji {
+  position: absolute;
+  top: 8px;
+  right: 24px;
+  font-size: 90px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, .16);
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+
+.hero-label {
+  margin-bottom: 12px;
+  color: #e6b3ae;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h2 {
+  max-width: 290px;
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.hero-description {
+  margin-top: 10px;
+  color: #d4d4d8;
+  font-size: 13px;
+}
+
+/* ========================================
+   TRAINING CARD
+   ======================================== */
+
+.training-heading {
+  margin-bottom: 20px;
+}
+
+.training-heading h2 {
+  font-size: 21px;
+}
+
+.training-heading p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#startBtn {
+  min-height: 54px;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+/* ========================================
+   NAVIGATION TILES
+   ======================================== */
+
+.menu-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.menu-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+
+  min-width: 0;
+  min-height: 140px;
+  padding: 18px;
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+
+  text-align: left;
+}
+
+.menu-tile:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-radius: var(--radius-md);
+}
+
+body.dark .tile-icon {
+  color: #ffa69c;
+}
+
+.tile-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.tile-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tile-description {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 380px) {
+  .hero {
+    padding: 22px 18px;
+  }
+
+  .hero h2 {
+    font-size: 25px;
+  }
+
+  .hero-kanji {
+    font-size: 72px;
+  }
+
+  .menu-tile {
+    padding: 14px;
+  }
+
+  .title h1 {
+    font-size: 24px;
+  }
+}
